@@ -12,25 +12,20 @@
 - **psycopg2-binary** — драйвер PostgreSQL
 
 ## Структура проекта
-Pod_Pivo/
-├── .idea/                      
-├── .venv/                      
-│   └── lib/
-│       └── python3.15/
-│           └── site-packages/
-├── app/
-│   ├── main.py                 
-│   ├── dependencies.py         
-│   ├── exceptions.py           
-│   └── ...                     # роутеры, модели, сервисы
-├── datasets/                   
-├── scripts/                    
-├── static/                     
-├── templates/                  
-├── requirements.txt            
-├── test.csv                    
-├── .gitignore                  
-└── README.md                   
+
+- app/ — основное приложение
+  - main.py — точка входа FastAPI, подключение роутеров
+  - dependencies.py — зависимости
+  - exceptions.py — обработчики исключений
+- datasets/ — наборы данных
+- scripts/ — вспомогательные скрипты
+- static/ — CSS, JS, изображения
+- templates/ — HTML-шаблоны Jinja2
+- requirements.txt — зависимости
+- test.csv — тестовые данные
+- .gitignore — что не загружать в Git
+- README.md — описание проекта
+
 
 ## Требования
 
