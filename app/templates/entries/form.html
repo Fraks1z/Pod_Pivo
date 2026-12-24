@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}{{ "Редактирование" if entry else "Новая запись" }}{% endblock %}
+{% block content %}
+<h2>{{ "Редактирование" if entry else "Новая запись" }}</h2>
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+<form method="post"
+      action="{{ ('/entries/' ~ entry.id ~ '/edit') if entry else '/entries/new' }}"
+      class="form">
+
+    {% if titles %}
+    <label>Поиск тайтла
+        <input type="text" id="title-search" placeholder="Начни вводить название..." autocomplete="off">
+    </label>
+    <label>Тайтл
+        <select name="title_id" id="title-select" required>
+            {% for t in titles %}
+            <option value="{{ t.id }}"
+                {% if preselected_title_id and t.id == preselected_title_id %}selected{% endif %}>
+                {{ t.name }} ({{ t.year or "—" }})
+            </option>
+            {% endfor %}
+        </select>
+    </label>
+    <p class="muted">
+        Нет нужного тайтла? <a href="/titles/new">Добавить свой</a>
+    </p>
+    {% else %}
+    <p><strong>{{ entry.title.name if entry and entry.title else "—" }}</strong></p>
+    {% endif %}
+
+    <label>Статус
+        <select name="status">
+            {% for s, label in [("planned","В планах"),("watching","Смотрю"),("completed","Просмотрено"),("dropped","Брошено")] %}
+            <option value="{{ s }}" {% if entry and entry.status == s %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+    </label>
+
+    <label>Оценка (1–10)
+        <input type="number" name="rating" min="1" max="10"
+               value="{{ entry.rating if entry and entry.rating else '' }}">
+    </label>
+
+    <label>Отзыв
+        <textarea name="review" rows="4">{{ entry.review or '' }}</textarea>
+    </label>
+
+    <button type="submit" class="btn-3d btn-3d--primary">Сохранить</button>
+</form>
+
+{% if titles %}
+<script>
+const searchInput = document.getElementById('title-search');
+const select = document.getElementById('title-select');
+const allOptions = Array.from(select.options);
+
+searchInput.addEventListener('input', () => {
+    const q = searchInput.value.trim().toLowerCase();
+    select.innerHTML = '';
+    const filtered = allOptions.filter(o => o.text.toLowerCase().includes(q));
+    filtered.slice(0, 200).forEach(o => select.appendChild(o.cloneNode(true)));
+    if (filtered.length === 0) {
+        const opt = document.createElement('option');
+        opt.textContent = 'Ничего не найдено';
+        opt.value = '';
+        select.appendChild(opt);
+    }
+});
+</script>
+{% endif %}
+{% endblock %}

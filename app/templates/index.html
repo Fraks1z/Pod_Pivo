@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Pod_Pivo</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Pod_Pivo</h1>
+        <p>Дарова, бро, это твой личный справочник просмотренного медиаконтента</p>
+    </div>
+</body>
+</html>
+{% extends "base.html" %}
+{% block title %}Главная{% endblock %}
+{% block content %}
+<h1>Pod_Pivo</h1>
+<p>Привет{% if user %}, {{ user.username }}{% endif %}! Это трекер сериалов, фильмов и аниме.</p>
+{% if not user %}<p><a href="/login">Войти</a> или <a href="/register">зарегистрироваться</a>.</p>{% endif %}
+{% endblock %}
+<div class="quick-actions">
+    <a class="btn-3d" href="/entries">Моя медиатека</a>
+    <a class="btn-3d btn-3d--primary" href="/import">Импорт</a>
+</div>

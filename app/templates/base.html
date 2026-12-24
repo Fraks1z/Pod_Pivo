@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Media Tracker{% endblock %}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<nav class="navbar">
+    <a class="btn-3d" href="/">На главную</a>
+    {% if user %}
+        <a class="btn-3d" href="/titles" style="margin-left: 8px;">Справочник</a>
+        {% if user.role == "admin" %}
+            <a class="btn-3d btn-3d--primary" href="/admin" style="margin-left: 8px;">Админка</a>
+        {% endif %}
+        <span style="margin-left:auto">{{ user.username }} ({{ user.role }})</span>
+        <form method="post" action="/logout" style="display:inline">
+            <button type="submit" class="btn-3d btn-3d--primary">Выйти</button>
+        </form>
+    {% else %}
+        <a class="btn-3d" href="/login">Войти</a>
+        <a class="btn-3d btn-3d--primary" href="/register">Регистрация</a>
+    {% endif %}
+</nav>
+<main class="container">
+    {% block content %}{% endblock %}
+</main>
+</body>
+</html>
+<div class="quick-actions">
+    <a class="btn-3d" href="/entries">Моя медиатека</a>
+    <a class="btn-3d btn-3d--primary" href="/import">Импорт</a>
+</div>

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Админ-панель{% endblock %}
+{% block content %}
+<h2>Админ-панель</h2>
+<p>Вы вошли как <strong>{{ user.username }}</strong> ({{ user.role }}).</p>
+<div class="quick-actions">
+    <a class="btn-3d btn-3d--primary" href="/admin/titles">Справочник тайтлов</a>
+    <a class="btn-3d" href="/admin/users">Пользователи</a>
+    <a class="btn-3d" href="/import">Импорт CSV</a>
+</div>
+{% endblock %}

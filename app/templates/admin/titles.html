@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Админ: тайтлы{% endblock %}
+{% block content %}
+<h2>Справочник тайтлов (админ)</h2>
+<form method="get" action="/admin/titles" class="form" style="max-width:420px">
+    <label>Поиск
+        <input type="text" name="q" value="{{ q or '' }}" placeholder="Название...">
+    </label>
+    <button type="submit" class="btn-3d">Найти</button>
+</form>
+<p><a class="btn-3d btn-3d--primary" href="/titles/new">+ Добавить тайтл</a></p>
+<table>
+    <thead><tr><th>ID</th><th>Название</th><th>Тип</th><th>Год</th><th>Действия</th></tr></thead>
+    <tbody>
+    {% for t in titles %}
+        <tr>
+            <td>{{ t.id }}</td>
+            <td>{{ t.name }}</td>
+            <td>{{ t.kind }}</td>
+            <td>{{ t.year or "—" }}</td>
+            <td>
+                <a href="/titles/{{ t.id }}/edit">Изменить</a>
+                <form method="post" action="/titles/{{ t.id }}/delete" style="display:inline">
+                    <button type="submit">Удалить</button>
+                </form>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

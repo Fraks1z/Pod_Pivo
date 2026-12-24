@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Моя медиатека{% endblock %}
+{% block content %}
+<h2>Моя медиатека</h2>
+<p><a class="btn-3d btn-3d--primary" href="/entries/new">+ Добавить</a></p>
+
+<div id="flash" class="hidden"></div>
+
+{% if entries %}
+<table>
+    <thead><tr><th>Тайтл</th><th>Тип</th><th>Статус</th><th>Оценка</th><th>Действия</th></tr></thead>
+    <tbody>
+    {% for e in entries %}
+        <tr>
+            <td>
+                <a class="btn-3d btn-3d--danger" href="/entries/{{ e.id }}">{{ e.title.name }}</a>
+            </td>
+            <td>{{ e.title.kind }}</td>
+            <td>
+                <select class="status-select" data-id="{{ e.id }}">
+                    {% for s, label in [("planned","В планах"),("watching","Смотрю"),("completed","Просмотрено"),("dropped","Брошено")] %}
+                    <option value="{{ s }}" {% if e.status == s %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </td>
+            <td>{{ e.rating or "—" }}</td>
+            <td class="actions-cell">
+                <a class="btn-3d" href="/entries/{{ e.id }}/edit">Изменить</a>
+                <form method="post" action="/entries/{{ e.id }}/delete" style="display:inline">
+                    <button type="submit" class="btn-3d btn-3d--primary">Удалить</button>
+                </form>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>Пока пусто. <a href="/entries/new">Добавь первый тайтл</a>.</p>
+{% endif %}
+
+<script>
+document.querySelectorAll('.status-select').forEach(sel => {
+    sel.addEventListener('change', async () => {
+        const id = sel.dataset.id;
+        const status = sel.value;
+        const flash = document.getElementById('flash');
+        try {
+            const resp = await fetch(`/api/entries/${id}/status`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({status})
+            });
+            const data = await resp.json();
+            if (data.ok) {
+                flash.className = 'success';
+                flash.textContent = 'Статус обновлён: ' + status;
+            } else {
+                flash.className = 'error';
+                flash.textContent = data.detail || 'Ошибка';
+            }
+        } catch (err) {
+            flash.className = 'error';
+            flash.textContent = 'Ошибка сети';
+        }
+        flash.classList.remove('hidden');
+        setTimeout(() => flash.classList.add('hidden'), 2500);
+    });
+});
+</script>
+{% endblock %}

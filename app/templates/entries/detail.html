@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ entry.title.name }}{% endblock %}
+{% block content %}
+<h2>{{ entry.title.name }}</h2>
+<p><strong>Тип:</strong> {{ entry.title.kind }} | <strong>Год:</strong> {{ entry.title.year or "—" }}</p>
+<p><strong>Статус:</strong> {{ entry.status }} | <strong>Оценка:</strong> {{ entry.rating or "—" }}</p>
+<p><strong>Отзыв:</strong> {{ entry.review or "—" }}</p>
+<p><strong>Жанры:</strong>
+    {% for g in entry.title.genres %}{{ g.name }}{% if not loop.last %}, {% endif %}{% endfor %}
+</p>
+<p>
+    <a class="btn" href="/entries/{{ entry.id }}/edit">Редактировать</a>
+    <form method="post" action="/entries/{{ entry.id }}/delete" style="display:inline">
+        <button type="submit">Удалить</button>
+    </form>
+    <a href="/entries">← Назад</a>
+</p>
+{% endblock %}

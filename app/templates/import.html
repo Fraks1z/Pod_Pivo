@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Импорт CSV{% endblock %}
+{% block content %}
+<h2>Импорт медиатеки из CSV</h2>
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+{% if report %}
+    <div class="success">
+        Добавлено: {{ report.added }}, пропущено: {{ report.skipped }}.
+    </div>
+    {% if report.errors %}
+        <div class="error">
+            <strong>Ошибки:</strong>
+            <ul>
+            {% for e in report.errors[:20] %}
+                <li>{{ e }}</li>
+            {% endfor %}
+            </ul>
+            {% if report.errors|length > 20 %}…и ещё {{ report.errors|length - 20 }}{% endif %}
+        </div>
+    {% endif %}
+{% endif %}
+<form method="post" action="/import" enctype="multipart/form-data" class="form">
+    <label>CSV-файл
+        <input type="file" name="file" accept=".csv" required>
+    </label>
+    <p class="muted">
+        Формат: <code>title_name,kind,year,status,rating</code><br>
+        kind: movie / series / anime; status: planned / watching / completed / dropped; rating: 1–10.
+    </p>
+    <button type="submit" class="btn-3d btn-3d--primary">Загрузить</button>
+</form>
+{% endblock %}

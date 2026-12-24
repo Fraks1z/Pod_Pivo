@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ "Редактирование тайтла" if title else "Новый тайтл" }}{% endblock %}
+{% block content %}
+<h2>{{ "Редактирование тайтла" if title else "Новый тайтл" }}</h2>
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+<form method="post"
+      action="{{ ('/titles/' ~ title.id ~ '/edit') if title else '/titles/new' }}"
+      class="form">
+    <label>Название
+        <input name="name" required value="{{ title.name if title else '' }}">
+    </label>
+    <label>Тип
+        <select name="kind">
+            {% for k, label in [("movie","Фильм"),("series","Сериал"),("anime","Аниме")] %}
+            <option value="{{ k }}" {% if title and title.kind == k %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label>Год
+        <input type="number" name="year" min="1888" max="2100"
+               value="{{ title.year if title and title.year else '' }}">
+    </label>
+    <label>Описание
+        <textarea name="description" rows="4">{{ title.description or '' if title else '' }}</textarea>
+    </label>
+    {% if not title %}
+    <label>Жанры (через запятую)
+        <input name="genres" placeholder="Action, Drama">
+    </label>
+    {% endif %}
+    <button type="submit" class="btn-3d btn-3d--primary">Сохранить</button>
+</form>
+{% endblock %}

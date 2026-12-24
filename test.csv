@@ -1,0 +1,11 @@
+title_name,kind,year,status,rating
+Inception,movie,2010,completed,9
+Breaking Bad,series,2008,watching,10
+Cowboy Bebop,anime,1998,completed,8
+Interstellar,movie,2014,planned,
+The Matrix,movie,1999,completed,10
+Death Note,anime,2006,watching,9
+Stranger Things,series,2016,dropped,6
+Несуществующий,invalid,2020,planned,5
+Плохой год,movie,1800,planned,7
+Плохая оценка,movie,2020,planned,99
