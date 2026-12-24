@@ -13,24 +13,29 @@
 
 ## Структура проекта
 Pod_Pivo/
-├── app/ # основное приложение
-│ ├── main.py # точка входа, подключение роутеров
-│ ├── dependencies.py
-│ ├── exceptions.py
-│ └── database.py
-├── datasets/ # данные
-├── scripts/ # вспомогательные скрипты
-├── static/ # статические файлы (CSS, JS, изображения)
-├── templates/ # HTML-шаблоны
-├── requirements.txt # зависимости
-└── README.md
-text
-
+├── .idea/                      
+├── .venv/                      
+│   └── lib/
+│       └── python3.15/
+│           └── site-packages/
+├── app/
+│   ├── main.py                 
+│   ├── dependencies.py         
+│   ├── exceptions.py           
+│   └── ...                     # роутеры, модели, сервисы
+├── datasets/                   
+├── scripts/                    
+├── static/                     
+├── templates/                  
+├── requirements.txt            
+├── test.csv                    
+├── .gitignore                  
+└── README.md                   
 
 ## Требования
 
 - Python 3.15+
-- PostgreSQL (если используется)
+- PostgreSQL 
 
 
 
